@@ -1,0 +1,107 @@
+
+// This is your Prisma schema file.
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ==========================================
+// MODEL 1: USER
+// Stores customers and platform administrators.
+// ==========================================
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("customer")
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // One user can own multiple sections.
+  sections Section[]
+}
+
+// ==========================================
+// MODEL 2: SECTION
+// Stores reusable website sections.
+// ==========================================
+
+model Section {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+
+  name      String
+  slug      String
+  type      String
+  status    String   @default("draft")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Each section belongs to one user.
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // One section can have multiple versions.
+  versions SectionVersion[]
+
+  // One section can be installed on multiple websites.
+  installations Installation[]
+
+  // A user cannot have two sections with the same slug.
+  @@unique([userId, slug])
+
+  @@index([userId])
+}
+
+// ==========================================
+// MODEL 3: SECTION VERSION
+// Stores historical configurations.
+// ==========================================
+
+model SectionVersion {
+  id            Int      @id @default(autoincrement())
+  sectionId     Int
+  versionNumber Int
+  configJson    String
+  publishedAt   DateTime?
+  createdAt     DateTime @default(now())
+
+  // Each version belongs to one section.
+  section Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  // A section cannot have duplicate version numbers.
+  @@unique([sectionId, versionNumber])
+
+  @@index([sectionId])
+}
+
+// ==========================================
+// MODEL 4: INSTALLATION
+// Stores external website installations.
+// ==========================================
+
+model Installation {
+  id        Int      @id @default(autoincrement())
+  sectionId Int
+  domain    String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  // Each installation belongs to one section.
+  section Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  // A section cannot have duplicate domain installations.
+  @@unique([sectionId, domain])
+
+  @@index([sectionId])
+  @@index([domain])
+}

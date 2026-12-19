@@ -1,15 +1,23 @@
 
 // Import Express.
 // Express helps us build our backend API.
-const express = require("express");
+import express from "express";
 
 // Import Helmet.
 // Helmet adds security-related HTTP headers.
-const helmet = require("helmet");
+import helmet from "helmet";
 
 // Import CORS.
 // CORS controls which browser origins can access our API.
-const cors = require("cors");
+import cors from "cors";
+
+//Import Prisma 
+import {prisma} from "./config/database.js"
+
+
+// import userRoutes
+import userRoutes from "./routes/userRoutes.js";
+
 
 // Create an Express application.
 // This app object will handle incoming HTTP requests.
@@ -32,17 +40,37 @@ app.use(express.json());
 // Create our first API endpoint.
 // GET is the HTTP method.
 // /api/health is the endpoint URL.
-app.get("/api/health", (req, res) => {
 
-  // Send a successful HTTP status (200).
-  // Return a JSON response to the client.
-  res.status(200).json({
-    success: true,
-    message: "Beauty Badges API is running."
-  });
 
+//User routes 
+app.use("/api/users",userRoutes);
+
+//Test Endpoint
+app.get("/api/health", async (req, res) => {
+  try {
+    // Check whether the database is responding.
+    await prisma.$queryRaw`SELECT 1`;
+
+    // Return success if both Express and the database are working.
+    res.status(200).json({
+      success: true,
+      message: "Beauty Badges API is running.",
+      database: "connected"
+    });
+
+  } catch (error) {
+    // Log the database error for debugging.
+    console.error("Database health check failed:", error);
+
+    // Return an error if the database is unavailable.
+    res.status(503).json({
+      success: false,
+      message: "Beauty Badges API is running, but the database is unavailable.",
+      database: "disconnected"
+    });
+  }
 });
 
 // Export the Express application.
 // server.js will import and use this application.
-module.exports = app;
+export default app;

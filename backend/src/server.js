@@ -1,11 +1,11 @@
- 
+
 // Load environment variables from the .env file.
 // This makes variables such as PORT available through process.env.
-require("dotenv").config();
+import "dotenv/config";
 
 // Import our Express application.
 // We configured this application inside app.js.
-const app = require("./app");
+import app from "./app.js";
 
 // Read the PORT environment variable.
 // If PORT is not configured, use 5000 as the default.
