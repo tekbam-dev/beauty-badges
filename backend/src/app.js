@@ -18,6 +18,12 @@ import {prisma} from "./config/database.js"
 // import userRoutes
 import userRoutes from "./routes/userRoutes.js";
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+
+import sectionRoutes from "./routes/sectionRoutess.js";
+
 
 // Create an Express application.
 // This app object will handle incoming HTTP requests.
@@ -45,6 +51,9 @@ app.use(express.json());
 //User routes 
 app.use("/api/users",userRoutes);
 
+
+app.use("/api/sections", sectionRoutes);
+
 //Test Endpoint
 app.get("/api/health", async (req, res) => {
   try {
@@ -70,6 +79,15 @@ app.get("/api/health", async (req, res) => {
     });
   }
 });
+
+
+
+// Get the current directory of this file.
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Make the public folder accessible.
+app.use(express.static(path.join(__dirname, "../public")));
 
 // Export the Express application.
 // server.js will import and use this application.
