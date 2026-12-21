@@ -1,0 +1,53 @@
+
+.section-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.toolbar-search input {
+    width: 260px;
+    padding: 11px 14px;
+    border: 1px solid #dfe3eb;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toolbar-actions select {
+    padding: 11px;
+    border: 1px solid #dfe3eb;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.create-section-button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #263e70;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .section-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .toolbar-search input {
+        width: 100%;
+    }
+
+    .toolbar-actions {
+        flex-wrap: wrap;
+    }
+}

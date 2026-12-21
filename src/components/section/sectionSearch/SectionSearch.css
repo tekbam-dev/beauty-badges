@@ -1,0 +1,33 @@
+.section-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+    padding: 10px 14px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+}
+
+.search-icon {
+    color: #9CA3AF;
+    font-size: 20px;
+}
+
+.section-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+}
+
+.section-search input::placeholder {
+    color: #9CA3AF;
+}
+
+.section-search:focus-within {
+    border-color: #263E70;
+}

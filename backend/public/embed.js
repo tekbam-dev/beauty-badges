@@ -74,6 +74,29 @@ class BeautyAnnouncementBar extends HTMLElement {
     }
 
 
+
+    // Identify the section type and select the appropriate renderer.
+renderSection(section) {
+
+    // Read the section type returned by our API.
+    const sectionType = section.type;
+
+    // Check which type of section we need to display.
+    switch (sectionType) {
+
+        case "announcement-bar":
+
+            // Send the configuration to the announcement bar renderer.
+            this.renderAnnouncementBar(section.config);
+            break;
+
+        default:
+
+            // Display a message if the section type is not supported.
+            this.shadowRoot.textContent = "Unsupported section type.";
+    }
+}
+
     // ========================================================
     // 3. LOAD SECTION CONFIGURATION FROM OUR BACKEND
     // ========================================================
@@ -208,14 +231,9 @@ class BeautyAnnouncementBar extends HTMLElement {
             // }
             //
             // We only need the config object to render the bar.
-            const config = result.data.config;
-
-
-            // Pass the configuration to our render() method.
-            //
-            // We separate data retrieval from rendering so that
-            // each method has a clear responsibility.
-            this.render(config);
+           // Pass the complete section data to our section renderer.
+        // This includes the section type and its configuration.
+            this.renderSection(result.data);
 
 
         } catch (error) {
@@ -252,7 +270,7 @@ class BeautyAnnouncementBar extends HTMLElement {
     //
     // Notice that this method does not make API requests.
     // It only handles presentation.
-    render(config) {
+    renderAnnouncementBar(config){
 
 
         // ----------------------------------------------------

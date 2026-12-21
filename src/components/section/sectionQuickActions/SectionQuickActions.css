@@ -1,0 +1,49 @@
+.section-quick-actions {
+    padding: 22px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+}
+
+.section-quick-actions h3 {
+    margin: 0 0 18px;
+    color: #1F2937;
+    font-size: 17px;
+}
+
+.quick-actions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quick-action-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #374151;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.quick-action-item:hover {
+    background-color: #F3F4F6;
+}
+
+.quick-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background-color: #EEF2FF;
+    color: #263E70;
+    font-size: 18px;
+}

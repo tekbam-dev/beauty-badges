@@ -1,0 +1,81 @@
+/* Main dashboard content area */
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background-color: #F9FAFB;
+}
+
+/* Search and filter controls */
+.section-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Section listing area */
+.dashboard-sections {
+    margin-bottom: 35px;
+}
+
+/* Section heading */
+.sections-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.sections-heading h2 {
+    margin: 0;
+    color: #1F2937;
+    font-size: 20px;
+}
+
+.sections-heading span {
+    color: #6B7280;
+    font-size: 13px;
+}
+
+/* Section cards grid */
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Bottom dashboard panels */
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Tablet layout */
+@media (max-width: 1024px) {
+    .sections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .section-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+}

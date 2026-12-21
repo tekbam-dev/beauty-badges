@@ -1,0 +1,23 @@
+.section-status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.section-status-badge.published {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.section-status-badge.draft {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.section-status-badge.archived {
+    background-color: #F3F4F6;
+    color: #4B5563;
+}

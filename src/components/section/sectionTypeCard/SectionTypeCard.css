@@ -1,0 +1,56 @@
+.section-type-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.section-type-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.section-type-preview {
+    background-color: #F3F4F6;
+    padding: 30px 20px;
+}
+
+.announcement-preview-bar {
+    background-color: #263E70;
+    color: #FFFFFF;
+    padding: 14px 10px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.section-type-content {
+    padding: 20px;
+}
+
+.section-type-content h3 {
+    color: #1F2937;
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.section-type-content p {
+    color: #6B7280;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+.section-type-button {
+    background-color: #263E70;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.section-type-button:hover {
+    background-color: #1D3058;
+}

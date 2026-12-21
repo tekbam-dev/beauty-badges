@@ -54,6 +54,16 @@ app.use("/api/users",userRoutes);
 
 app.use("/api/sections", sectionRoutes);
 
+
+
+
+// Get the current directory of this file.
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Make the public folder accessible.
+app.use(express.static(path.join(__dirname, "../public")));
+
 //Test Endpoint
 app.get("/api/health", async (req, res) => {
   try {
@@ -82,12 +92,6 @@ app.get("/api/health", async (req, res) => {
 
 
 
-// Get the current directory of this file.
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// Make the public folder accessible.
-app.use(express.static(path.join(__dirname, "../public")));
 
 // Export the Express application.
 // server.js will import and use this application.

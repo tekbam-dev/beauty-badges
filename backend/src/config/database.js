@@ -1,5 +1,4 @@
-
- // Load environment variables from .env.
+// Load environment variables from .env.
 import "dotenv/config";
 
 // Import Prisma's SQLite driver adapter.

@@ -1,3 +1,4 @@
+// Import prisma client from config/database.js ( below code ). It is use to converse with the database through Node J
 
 import { prisma } from "../config/database.js";
 

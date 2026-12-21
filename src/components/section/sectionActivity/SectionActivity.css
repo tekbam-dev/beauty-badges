@@ -1,0 +1,68 @@
+.section-activity {
+    padding: 22px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+}
+
+.activity-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.activity-heading h3 {
+    margin: 0;
+    color: #1F2937;
+    font-size: 17px;
+}
+
+.activity-heading span {
+    color: #263E70;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.activity-indicator {
+    width: 9px;
+    height: 9px;
+    margin-top: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.published-indicator {
+    background-color: #16A34A;
+}
+
+.draft-indicator {
+    background-color: #D97706;
+}
+
+.update-indicator {
+    background-color: #2563EB;
+}
+
+.activity-details p {
+    margin: 0 0 5px;
+    color: #374151;
+    font-size: 14px;
+}
+
+.activity-details span {
+    color: #9CA3AF;
+    font-size: 12px;
+}
