@@ -24,6 +24,8 @@ import { fileURLToPath } from "node:url";
 
 import sectionRoutes from "./routes/sectionRoutess.js";
 
+import badgeRoutes from "./routes/badgeRoutes.js"
+
 
 // Create an Express application.
 // This app object will handle incoming HTTP requests.
@@ -54,7 +56,7 @@ app.use("/api/users",userRoutes);
 
 app.use("/api/sections", sectionRoutes);
 
-
+app.use("/api/badges", badgeRoutes);
 
 
 // Get the current directory of this file.
